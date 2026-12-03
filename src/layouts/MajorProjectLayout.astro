@@ -1,0 +1,93 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ProjectFacts from '../components/ProjectFacts.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+
+interface ProjectData {
+  title: string;
+  slug: string;
+  summary: string;
+  role: string;
+  dates?: string;
+  status?: string;
+  teamContext?: string;
+  technologies?: string[];
+  hero?: string;
+  heroAlt?: string;
+  links?: {
+    product?: string | null;
+    documentation?: string | null;
+    source?: string | null;
+    demo?: string | null;
+  };
+}
+
+interface Props {
+  project: ProjectData;
+}
+
+const { project } = Astro.props;
+const { title, summary, role, dates, status, teamContext, technologies, hero, heroAlt, links } = project;
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+>
+  <div class="container">
+    <article class="case-study-major">
+      <a href="/portfolio/" class="back-link">← All projects</a>
+
+      <header class="case-study-major__header">
+        <h1 class="case-study-major__title">{title}</h1>
+        <p class="case-study-major__summary">{summary}</p>
+
+        <div class="case-study-major__meta">
+          <ProjectFacts
+            role={role}
+            dates={dates}
+            status={status}
+            teamContext={teamContext}
+            technologies={technologies}
+          />
+
+          {links && (
+            <aside>
+              <p class="case-study-major__links-heading">Resources</p>
+              <div class="case-study-major__links">
+                {links.product !== undefined && (
+                  <ExternalLink href={links.product} label="Product page" external />
+                )}
+                {links.documentation !== undefined && (
+                  <ExternalLink href={links.documentation} label="Documentation" external />
+                )}
+                {links.source !== undefined && (
+                  <ExternalLink href={links.source} label="Source code" external />
+                )}
+                {links.demo !== undefined && (
+                  <ExternalLink href={links.demo} label="Demo" external />
+                )}
+              </div>
+            </aside>
+          )}
+        </div>
+      </header>
+
+      <div class="case-study-major__hero">
+        {hero ? (
+          <img src={hero} alt={heroAlt ?? title} style="width:100%;border-radius:var(--radius-lg);" />
+        ) : (
+          <MediaPlaceholder
+            label={`[Add hero image or video for ${title}]`}
+            aspectRatio="16 / 9"
+          />
+        )}
+      </div>
+
+      <div class="case-study-major__body prose">
+        <slot />
+      </div>
+    </article>
+  </div>
+</BaseLayout>

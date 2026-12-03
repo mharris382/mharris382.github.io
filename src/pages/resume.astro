@@ -1,0 +1,79 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKS } from '../config';
+
+const allProjects = await getCollection('projects', (entry) => !entry.data.draft);
+const sorted = allProjects.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Résumé"
+  description="Résumé of Max Harris, Unreal Engine Programmer."
+>
+  <div class="container">
+    <div class="resume-page">
+
+      <div class="resume-header">
+        <h1>Résumé</h1>
+        {LINKS.resumePdf ? (
+          <a href={LINKS.resumePdf} download class="btn btn--primary">↓ Download PDF</a>
+        ) : (
+          <span class="placeholder-action">Résumé PDF — add file to /public and set resumePdf in src/config.ts</span>
+        )}
+      </div>
+
+      <!-- Summary -->
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <div class="resume-entry--placeholder">
+          [Add a professional summary — 2–3 sentences. Your specialization, what you build, and
+          what you bring to teams.]
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <div class="resume-entry--placeholder">
+          [Add employment history. Each entry: job title, employer, dates, and 2–4 bullet points
+          describing your responsibilities and impact.]
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="resume-section">
+        <h2>Projects</h2>
+        {sorted.map((p) => (
+          <div class="resume-entry">
+            <div class="resume-entry__header">
+              <span class="resume-entry__title">{p.data.title}</span>
+              {p.data.dates && <span class="resume-entry__meta">{p.data.dates}</span>}
+            </div>
+            <p class="resume-entry__summary">{p.data.summary}</p>
+            <a href={`/portfolio/${p.id}/`} style="font-size: var(--text-sm);">
+              View case study →
+            </a>
+          </div>
+        ))}
+      </section>
+
+      <!-- Skills -->
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="resume-entry--placeholder">
+          [Add technical skills grouped by category, e.g. Languages, Engines, Tools, Platforms.]
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="resume-section">
+        <h2>Education</h2>
+        <div class="resume-entry--placeholder">
+          [Add education history. Each entry: degree or program, institution, and year.]
+        </div>
+      </section>
+
+    </div>
+  </div>
+</BaseLayout>

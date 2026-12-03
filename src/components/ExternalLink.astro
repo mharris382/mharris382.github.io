@@ -1,0 +1,22 @@
+---
+interface Props {
+  href: string | null | undefined;
+  label: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, label, external = false, class: className } = Astro.props;
+const attrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+{href ? (
+  <a href={href} class:list={['ext-link', className]} {...attrs}>
+    {label}{external && <span class="ext-link__arrow" aria-hidden="true"> ↗</span>}
+  </a>
+) : (
+  <span class:list={['ext-link--placeholder', className]} aria-disabled="true">
+    {label}
+    <span class="placeholder-badge" aria-label="not yet configured">add link</span>
+  </span>
+)}

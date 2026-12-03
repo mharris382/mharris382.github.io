@@ -1,0 +1,63 @@
+---
+import { SITE } from '../config';
+
+const { pathname } = Astro.url;
+
+function isActive(path: string): boolean {
+  if (path === '/portfolio') return pathname === '/' || pathname.startsWith('/portfolio');
+  return pathname.startsWith(path);
+}
+
+const navLinks = [
+  { label: 'Work',    href: '/#work',    active: pathname === '/' || pathname.startsWith('/portfolio') },
+  { label: 'About',   href: '/about/',   active: isActive('/about') },
+  { label: 'Résumé',  href: '/resume/',  active: isActive('/resume') },
+  { label: 'Contact', href: '/#contact', active: false },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label={`${SITE.name} — home`}>
+      <span class="site-header__name">{SITE.name}</span>
+      <span class="site-header__spec">{SITE.specialization}</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="main-nav"
+      aria-label="Toggle navigation"
+    >
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list" role="list">
+        {navLinks.map(({ label, href, active }) => (
+          <li>
+            <a
+              href={href}
+              class:list={['main-nav__link', { 'main-nav__link--active': active }]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.querySelector<HTMLElement>('#main-nav');
+  toggle?.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    nav?.classList.toggle('main-nav--open');
+  });
+</script>

@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import { SITE, LINKS } from '../config';
+
+const allProjects = await getCollection('projects', (entry) => !entry.data.draft);
+const sorted = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+const featured = sorted.find((p) => p.data.featured);
+const selected = sorted.filter((p) => !p.data.featured && p.data.projectType === 'major');
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero__name">{SITE.name}</h1>
+      <p class="hero__spec">{SITE.specialization}</p>
+      <p class="hero__intro">
+        [Add a brief introduction — 25–45 words. What you build, what drives you, who you work with.]
+      </p>
+    </div>
+  </section>
+
+  <!-- Selected Work -->
+  <section id="work" class="section">
+    <div class="container">
+      <h2 class="section__heading">Selected Work</h2>
+
+      {featured && (
+        <div class="featured-project">
+          <ProjectCard
+            title={featured.data.title}
+            slug={featured.id}
+            summary={featured.data.summary}
+            role={featured.data.role}
+            technologies={featured.data.technologies}
+            thumbnail={featured.data.thumbnail}
+            thumbnailAlt={featured.data.thumbnailAlt}
+            variant="featured"
+          />
+        </div>
+      )}
+
+      <div class="project-grid">
+        {selected.map((p) => (
+          <ProjectCard
+            title={p.data.title}
+            slug={p.id}
+            summary={p.data.summary}
+            role={p.data.role}
+            technologies={p.data.technologies}
+            thumbnail={p.data.thumbnail}
+            thumbnailAlt={p.data.thumbnailAlt}
+            variant="standard"
+          />
+        ))}
+      </div>
+
+      <a href="/portfolio/" class="all-projects-link">View all projects →</a>
+    </div>
+  </section>
+
+  <!-- About blurb -->
+  <section class="about-blurb">
+    <div class="container">
+      <div class="about-blurb__content">
+        <p>
+          [Add a 60–90 word professional introduction. Describe your specialization, your approach
+          to building, what kinds of problems excite you, and how you contribute to teams.]
+        </p>
+        <a href="/about/" class="btn btn--outline">More about me →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section__heading">Get in Touch</h2>
+      <div class="contact-links">
+        <ExternalLink
+          href={LINKS.email ? `mailto:${LINKS.email}` : null}
+          label="Email"
+        />
+        <ExternalLink href={LINKS.linkedin} label="LinkedIn" external />
+        <a href="/resume/" class="btn btn--outline">View Résumé</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

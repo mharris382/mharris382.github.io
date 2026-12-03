@@ -1,0 +1,24 @@
+---
+interface Props {
+  label?: string;
+  aspectRatio?: string;
+  caption?: string;
+  class?: string;
+}
+
+const {
+  label = 'Add image or video',
+  aspectRatio = '16 / 9',
+  caption,
+  class: className,
+} = Astro.props;
+---
+
+<figure class:list={['media-ph', className]}>
+  <div class="media-ph__inner" style={`aspect-ratio: ${aspectRatio}`}>
+    <span class="media-ph__label">{label}</span>
+  </div>
+  {caption && (
+    <figcaption class="media-ph__caption">{caption}</figcaption>
+  )}
+</figure>

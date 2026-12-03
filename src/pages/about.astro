@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import { LINKS } from '../config';
+---
+
+<BaseLayout
+  title="About"
+  description="About Max Harris, an Unreal Engine programmer specializing in procedural systems and game tools."
+>
+  <div class="container">
+    <article class="about-page">
+
+      <div class="about-page__portrait">
+        <MediaPlaceholder
+          label="[Portrait — optional. Replace with your photo.]"
+          aspectRatio="1 / 1"
+        />
+      </div>
+
+      <h1>About</h1>
+
+      <section>
+        <h2>Professional Focus</h2>
+        <p>
+          [Add 50–80 words about your professional focus and specialization. What you build,
+          what problem domains you work in, what tools or systems you are known for.]
+        </p>
+      </section>
+
+      <section>
+        <h2>Background</h2>
+        <p>
+          [Add 50–80 words about your relevant background. How you got here, what experiences
+          shaped your direction, what you studied or taught yourself.]
+        </p>
+      </section>
+
+      <section>
+        <h2>Collaboration</h2>
+        <p>
+          [Add 40–60 words about how you work with teams. Your communication style, how you
+          approach design decisions, what kinds of teams you work best with.]
+        </p>
+      </section>
+
+      <section>
+        <h2>Interests</h2>
+        <p>
+          [Add 30–50 words about your interests and what drives you outside of or alongside
+          your professional work.]
+        </p>
+      </section>
+
+      <div class="about-page__links">
+        {LINKS.resumePdf ? (
+          <a href={LINKS.resumePdf} download class="btn btn--primary">Download Résumé</a>
+        ) : (
+          <a href="/resume/" class="btn btn--primary">View Résumé</a>
+        )}
+        <a href="/#contact" class="btn btn--outline">Contact</a>
+        {LINKS.artstation && (
+          <ExternalLink href={LINKS.artstation} label="ArtStation" external class="btn btn--outline" />
+        )}
+      </div>
+
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+interface Props {
+  title: string;
+  slug: string;
+  summary: string;
+  role: string;
+  technologies?: string[];
+  thumbnail?: string;
+  thumbnailAlt?: string;
+  variant?: 'featured' | 'standard' | 'compact';
+}
+
+const {
+  title,
+  slug,
+  summary,
+  role,
+  technologies = [],
+  thumbnail,
+  thumbnailAlt,
+  variant = 'standard',
+} = Astro.props;
+
+const href = `/portfolio/${slug}/`;
+---
+
+<article class:list={['project-card', `project-card--${variant}`]}>
+  <a href={href} class="project-card__media-link" tabindex="-1" aria-hidden="true">
+    {thumbnail ? (
+      <img src={thumbnail} alt={thumbnailAlt ?? title} class="project-card__img" loading="lazy" />
+    ) : (
+      <MediaPlaceholder
+        label={`[Add thumbnail for ${title}]`}
+        aspectRatio={variant === 'featured' ? '16 / 9' : '4 / 3'}
+      />
+    )}
+  </a>
+
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      <span class="project-card__role">{role}</span>
+    </div>
+
+    <h3 class="project-card__title">
+      <a href={href}>{title}</a>
+    </h3>
+
+    <p class="project-card__summary">{summary}</p>
+
+    {technologies.length > 0 && (
+      <ul class="tech-tags" role="list">
+        {technologies.slice(0, 4).map(t => <li class="tech-tag">{t}</li>)}
+      </ul>
+    )}
+
+    <a href={href} class="project-card__cta">
+      {variant === 'featured' ? 'View case study' : 'Case study'} →
+    </a>
+  </div>
+</article>

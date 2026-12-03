@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const allProjects = await getCollection('projects', (entry) => !entry.data.draft);
+const sorted = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+const selected = sorted.filter((p) => p.data.projectType === 'major');
+const legacy   = sorted.filter((p) => p.data.projectType === 'legacy');
+---
+
+<BaseLayout
+  title="Portfolio"
+  description="All projects by Max Harris — procedural systems, game tools, and game development."
+>
+  <div class="container">
+    <div class="portfolio-page">
+      <h1>All Projects</h1>
+
+      {selected.length > 0 && (
+        <section class="portfolio-section">
+          <h2>Selected Work</h2>
+          <div class="project-grid">
+            {selected.map((p) => (
+              <ProjectCard
+                title={p.data.title}
+                slug={p.id}
+                summary={p.data.summary}
+                role={p.data.role}
+                technologies={p.data.technologies}
+                thumbnail={p.data.thumbnail}
+                thumbnailAlt={p.data.thumbnailAlt}
+                variant="standard"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {legacy.length > 0 && (
+        <section class="portfolio-section">
+          <h2>Additional Work</h2>
+          <div class="project-grid">
+            {legacy.map((p) => (
+              <ProjectCard
+                title={p.data.title}
+                slug={p.id}
+                summary={p.data.summary}
+                role={p.data.role}
+                technologies={p.data.technologies}
+                thumbnail={p.data.thumbnail}
+                thumbnailAlt={p.data.thumbnailAlt}
+                variant="standard"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </div>
+</BaseLayout>

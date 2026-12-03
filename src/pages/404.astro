@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" noindex={true}>
+  <div class="container">
+    <div class="not-found">
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1>Page not found</h1>
+      <p>That page does not exist. You may have followed a broken link.</p>
+      <div style="display: flex; gap: var(--sp-4); justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn--primary">Go home</a>
+        <a href="/portfolio/" class="btn btn--outline">View all projects</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

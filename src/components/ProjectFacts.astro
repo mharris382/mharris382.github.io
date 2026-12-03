@@ -1,0 +1,50 @@
+---
+interface Props {
+  role: string;
+  dates?: string;
+  status?: string;
+  teamContext?: string;
+  technologies?: string[];
+}
+
+const { role, dates, status, teamContext, technologies = [] } = Astro.props;
+---
+
+<dl class="project-facts">
+  <div class="project-facts__item">
+    <dt>Role</dt>
+    <dd>{role}</dd>
+  </div>
+
+  {dates && (
+    <div class="project-facts__item">
+      <dt>Dates</dt>
+      <dd>{dates}</dd>
+    </div>
+  )}
+
+  {status && (
+    <div class="project-facts__item">
+      <dt>Status</dt>
+      <dd>{status}</dd>
+    </div>
+  )}
+
+  {teamContext && (
+    <div class="project-facts__item">
+      <dt>Team</dt>
+      <dd>{teamContext}</dd>
+    </div>
+  )}
+
+  {technologies.length > 0 && (
+    <div class="project-facts__item project-facts__item--wide">
+      <dt>Technologies</dt>
+      <dd>
+        <ul class="tech-tags" role="list">
+          {technologies.map(t => <li class="tech-tag">{t}</li>)}
+        </ul>
+      </dd>
+    </div>
+  )}
+</dl>

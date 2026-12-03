@@ -1,0 +1,31 @@
+---
+import { SITE, LINKS } from '../config';
+import ExternalLink from './ExternalLink.astro';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <span class="site-footer__name">{SITE.name}</span>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <ul class="site-footer__links" role="list">
+        <li><a href="/portfolio/">All Projects</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/resume/">Résumé</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-footer__external">
+      <ExternalLink href={LINKS.github} label="GitHub" external />
+      <ExternalLink href={LINKS.linkedin} label="LinkedIn" external />
+      <ExternalLink
+        href={LINKS.proceduralArchitect}
+        label="Procedural Architect tools &amp; documentation"
+        external
+      />
+    </div>
+  </div>
+</footer>
