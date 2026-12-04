@@ -1,22 +1,23 @@
 ---
 title: "PCGUtils"
-summary: "[Add a one-sentence summary of PCGUtils — 20–35 words describing what it is and why it matters.]"
+summary: "PCGUtils extends Unreal Engine's PCG framework with composable Dynamic Mesh processing, procedural vertex painting, editor asset-authoring workflows, and artist-facing PCG authoring utilities."
 role: "[Add your role, e.g. Solo Developer]"
 dates: "[Add dates]"
-status: "[Add status]"
-teamContext: "[Add team size and context]"
+status: "In Development"
+teamContext: "Solo Developer"
 technologies:
   - Unreal Engine
   - PCG Framework
+  - C++
 projectType: "major"
 featured: false
 order: 2
 links:
   product: null
-  documentation: null
-  source: null
+  documentation: 'https://github.com/mharris382/PCGUtils#examples-and-documentation'
+  source: 'https://github.com/mharris382/PCGUtils'
   demo: null
-draft: false
+draft: true
 ---
 
 [Add your personal contribution summary — 60–90 words.]

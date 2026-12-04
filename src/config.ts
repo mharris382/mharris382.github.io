@@ -35,7 +35,7 @@ export const LINKS = {
   /** Path to résumé PDF in /public, e.g. '/resume.pdf' */
   resumePdf: null as string | null,
   /** Procedural Architect product site / GitBook URL */
-  proceduralArchitect: null as string | null,
+  proceduralArchitect: 'https://better-faster-tech.gitbook.io/procedural-architect',
   /** ArtStation profile URL */
   artstation: null as string | null,
 };
