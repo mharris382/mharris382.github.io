@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StudyCard from '../../components/StudyCard.astro';
+
+const allStudies = await getCollection('studies', (entry) => !entry.data.draft);
+const sorted = allStudies.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Studies & Experiments"
+  description="Technical studies, recreations, and experiments by Max Harris — focused investigations into procedural systems and game development techniques."
+>
+  <div class="container">
+    <div class="studies-index">
+      <header class="studies-index__header">
+        <h1>Studies &amp; Experiments</h1>
+        <p class="studies-index__intro">
+          Focused investigations into techniques, systems, and ideas. Each entry documents
+          a question, what was built or adapted, and what the result showed — including
+          what did not work as expected.
+        </p>
+      </header>
+
+      {sorted.length > 0 ? (
+        <div class="project-grid">
+          {sorted.map((s) => (
+            <StudyCard
+              title={s.data.title}
+              slug={s.id}
+              summary={s.data.summary}
+              studyType={s.data.studyType}
+              focusAreas={s.data.focusAreas}
+              tools={s.data.tools}
+              thumbnail={s.data.thumbnail}
+              thumbnailAlt={s.data.thumbnailAlt}
+              variant="standard"
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="studies-empty">
+          <p>No studies published yet. Check back soon.</p>
+          <a href="/portfolio/">View projects →</a>
+        </div>
+      )}
+
+      <div class="studies-index__footer">
+        <a href="/portfolio/">← All projects</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

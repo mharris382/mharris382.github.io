@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import StudyLayout from '../../../layouts/StudyLayout.astro';
+
+export async function getStaticPaths() {
+  const studies = await getCollection('studies', (entry) => !entry.data.draft);
+  return studies.map((entry) => ({
+    params: { slug: entry.id },
+    props:  { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<StudyLayout study={{ ...entry.data, slug: entry.id }}>
+  <Content />
+</StudyLayout>

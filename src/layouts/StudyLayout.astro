@@ -1,0 +1,144 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import StudyFacts from '../components/StudyFacts.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+
+type StudyType = 'technical-study' | 'recreation' | 'experiment' | 'prototype';
+
+interface Reference {
+  label: string;
+  url?: string;
+  attribution?: string;
+}
+
+interface StudyData {
+  title: string;
+  slug: string;
+  summary: string;
+  studyType: StudyType;
+  focusAreas?: string[];
+  tools?: string[];
+  dates?: string;
+  startingPoint?: string;
+  hero?: string;
+  heroAlt?: string;
+  heroVideo?: string;
+  heroVideoPoster?: string;
+  references?: Reference[];
+  links?: {
+    artstation?: string | null;
+    source?: string | null;
+    demo?: string | null;
+  };
+}
+
+interface Props {
+  study: StudyData;
+}
+
+const { study } = Astro.props;
+const {
+  title, summary, studyType, focusAreas = [], tools = [],
+  dates, startingPoint, hero, heroAlt, heroVideo, heroVideoPoster,
+  references = [], links,
+} = study;
+
+const hasLinks = links && Object.values(links).some(v => v !== undefined);
+const hasRefs  = references.length > 0;
+---
+
+<BaseLayout title={title} description={summary}>
+  <div class="container">
+    <article class="case-study-study">
+      <a href="/studies/" class="back-link">← Studies &amp; Experiments</a>
+
+      <header class="case-study-study__header">
+        <h1 class="case-study-study__title">{title}</h1>
+        <p class="case-study-study__summary">{summary}</p>
+
+        <div class="case-study-study__meta">
+          <StudyFacts
+            studyType={studyType}
+            focusAreas={focusAreas}
+            tools={tools}
+            dates={dates}
+            startingPoint={startingPoint}
+          />
+
+          {hasLinks && (
+            <aside>
+              <p class="case-study-major__links-heading">Resources</p>
+              <div class="case-study-major__links">
+                {links!.artstation !== undefined && (
+                  <ExternalLink href={links!.artstation} label="ArtStation" external />
+                )}
+                {links!.source !== undefined && (
+                  <ExternalLink href={links!.source} label="Source code" external />
+                )}
+                {links!.demo !== undefined && (
+                  <ExternalLink href={links!.demo} label="Demo" external />
+                )}
+              </div>
+            </aside>
+          )}
+        </div>
+      </header>
+
+      <!-- Hero: video takes priority over still image -->
+      <div class="case-study-major__hero">
+        {heroVideo ? (
+          <video
+            controls
+            muted
+            loop
+            playsinline
+            poster={heroVideoPoster}
+            style="width:100%;border-radius:var(--radius-lg);"
+            aria-label={heroAlt ?? title}
+          >
+            <source src={heroVideo} type="video/mp4" />
+            <p>Your browser doesn't support HTML video.
+              <a href={heroVideo}>Download the clip.</a>
+            </p>
+          </video>
+        ) : hero ? (
+          <img
+            src={hero}
+            alt={heroAlt ?? title}
+            style="width:100%;border-radius:var(--radius-lg);"
+          />
+        ) : (
+          <MediaPlaceholder
+            label={`[Add hero image or demo video for ${title}]`}
+            aspectRatio="16 / 9"
+          />
+        )}
+      </div>
+
+      <div class="case-study-major__body prose">
+        <slot />
+      </div>
+
+      {hasRefs && (
+        <footer class="case-study-study__refs">
+          <h2>References &amp; Resources</h2>
+          <ul>
+            {references.map(ref => (
+              <li>
+                {ref.url ? (
+                  <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.label}</a>
+                ) : (
+                  <span>{ref.label}</span>
+                )}
+                {ref.attribution && (
+                  <span class="case-study-study__ref-attribution"> — {ref.attribution}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </footer>
+      )}
+    </article>
+  </div>
+</BaseLayout>

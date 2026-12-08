@@ -2,27 +2,31 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import StudyCard from '../../components/StudyCard.astro';
 
 const allProjects = await getCollection('projects', (entry) => !entry.data.draft);
-const sorted = allProjects.sort((a, b) => a.data.order - b.data.order);
+const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const majorProjects = sortedProjects.filter((p) => p.data.projectType === 'major');
+const legacyProjects = sortedProjects.filter((p) => p.data.projectType === 'legacy');
 
-const selected = sorted.filter((p) => p.data.projectType === 'major');
-const legacy   = sorted.filter((p) => p.data.projectType === 'legacy');
+const allStudies = await getCollection('studies', (entry) => !entry.data.draft);
+const sortedStudies = allStudies.sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
   title="Portfolio"
-  description="All projects by Max Harris — procedural systems, game tools, and game development."
+  description="All projects and studies by Max Harris — procedural systems, game tools, and game development."
 >
   <div class="container">
     <div class="portfolio-page">
-      <h1>All Projects</h1>
+      <h1>All Work</h1>
 
-      {selected.length > 0 && (
+      <!-- Projects -->
+      {majorProjects.length > 0 && (
         <section class="portfolio-section">
-          <h2>Selected Work</h2>
+          <h2>Projects</h2>
           <div class="project-grid">
-            {selected.map((p) => (
+            {majorProjects.map((p) => (
               <ProjectCard
                 title={p.data.title}
                 slug={p.id}
@@ -38,11 +42,11 @@ const legacy   = sorted.filter((p) => p.data.projectType === 'legacy');
         </section>
       )}
 
-      {legacy.length > 0 && (
+      {legacyProjects.length > 0 && (
         <section class="portfolio-section">
           <h2>Additional Work</h2>
           <div class="project-grid">
-            {legacy.map((p) => (
+            {legacyProjects.map((p) => (
               <ProjectCard
                 title={p.data.title}
                 slug={p.id}
@@ -51,6 +55,34 @@ const legacy   = sorted.filter((p) => p.data.projectType === 'legacy');
                 technologies={p.data.technologies}
                 thumbnail={p.data.thumbnail}
                 thumbnailAlt={p.data.thumbnailAlt}
+                variant="standard"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Studies & Experiments -->
+      {sortedStudies.length > 0 && (
+        <section class="portfolio-section">
+          <div class="portfolio-section__heading-row">
+            <h2>Studies &amp; Experiments</h2>
+            <a href="/studies/" class="portfolio-section__more-link">All studies →</a>
+          </div>
+          <p class="portfolio-section__intro">
+            Focused investigations into techniques, systems, and ideas.
+          </p>
+          <div class="project-grid">
+            {sortedStudies.map((s) => (
+              <StudyCard
+                title={s.data.title}
+                slug={s.id}
+                summary={s.data.summary}
+                studyType={s.data.studyType}
+                focusAreas={s.data.focusAreas}
+                tools={s.data.tools}
+                thumbnail={s.data.thumbnail}
+                thumbnailAlt={s.data.thumbnailAlt}
                 variant="standard"
               />
             ))}

@@ -1,0 +1,64 @@
+---
+type StudyType = 'technical-study' | 'recreation' | 'experiment' | 'prototype';
+
+const TYPE_LABELS: Record<StudyType, string> = {
+  'technical-study': 'Technical Study',
+  'recreation':      'Recreation',
+  'experiment':      'Experiment',
+  'prototype':       'Prototype',
+};
+
+interface Props {
+  studyType: StudyType;
+  focusAreas?: string[];
+  tools?: string[];
+  dates?: string;
+  startingPoint?: string;
+}
+
+const { studyType, focusAreas = [], tools = [], dates, startingPoint } = Astro.props;
+const typeLabel = TYPE_LABELS[studyType] ?? studyType;
+---
+
+<dl class="project-facts">
+  <div class="project-facts__item">
+    <dt>Type</dt>
+    <dd>{typeLabel}</dd>
+  </div>
+
+  {dates && (
+    <div class="project-facts__item">
+      <dt>Period</dt>
+      <dd>{dates}</dd>
+    </div>
+  )}
+
+  {startingPoint && (
+    <div class="project-facts__item project-facts__item--wide">
+      <dt>Starting Point</dt>
+      <dd>{startingPoint}</dd>
+    </div>
+  )}
+
+  {focusAreas.length > 0 && (
+    <div class="project-facts__item project-facts__item--wide">
+      <dt>Focus</dt>
+      <dd>
+        <ul class="tech-tags" role="list">
+          {focusAreas.map(f => <li class="tech-tag">{f}</li>)}
+        </ul>
+      </dd>
+    </div>
+  )}
+
+  {tools.length > 0 && (
+    <div class="project-facts__item project-facts__item--wide">
+      <dt>Tools</dt>
+      <dd>
+        <ul class="tech-tags" role="list">
+          {tools.map(t => <li class="tech-tag">{t}</li>)}
+        </ul>
+      </dd>
+    </div>
+  )}
+</dl>

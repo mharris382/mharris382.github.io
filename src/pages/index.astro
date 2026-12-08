@@ -2,14 +2,17 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import StudyCard from '../components/StudyCard.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import { SITE, LINKS } from '../config';
 
 const allProjects = await getCollection('projects', (entry) => !entry.data.draft);
-const sorted = allProjects.sort((a, b) => a.data.order - b.data.order);
+const sortedProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const featuredProject = sortedProjects.find((p) => p.data.featured);
+const selectedProjects = sortedProjects.filter((p) => !p.data.featured && p.data.projectType === 'major');
 
-const featured = sorted.find((p) => p.data.featured);
-const selected = sorted.filter((p) => !p.data.featured && p.data.projectType === 'major');
+const allStudies = await getCollection('studies', (entry) => !entry.data.draft && entry.data.featured);
+const featuredStudies = allStudies.sort((a, b) => a.data.order - b.data.order).slice(0, 3);
 ---
 
 <BaseLayout>
@@ -29,23 +32,23 @@ const selected = sorted.filter((p) => !p.data.featured && p.data.projectType ===
     <div class="container">
       <h2 class="section__heading">Selected Work</h2>
 
-      {featured && (
+      {featuredProject && (
         <div class="featured-project">
           <ProjectCard
-            title={featured.data.title}
-            slug={featured.id}
-            summary={featured.data.summary}
-            role={featured.data.role}
-            technologies={featured.data.technologies}
-            thumbnail={featured.data.thumbnail}
-            thumbnailAlt={featured.data.thumbnailAlt}
+            title={featuredProject.data.title}
+            slug={featuredProject.id}
+            summary={featuredProject.data.summary}
+            role={featuredProject.data.role}
+            technologies={featuredProject.data.technologies}
+            thumbnail={featuredProject.data.thumbnail}
+            thumbnailAlt={featuredProject.data.thumbnailAlt}
             variant="featured"
           />
         </div>
       )}
 
       <div class="project-grid">
-        {selected.map((p) => (
+        {selectedProjects.map((p) => (
           <ProjectCard
             title={p.data.title}
             slug={p.id}
@@ -62,6 +65,34 @@ const selected = sorted.filter((p) => !p.data.featured && p.data.projectType ===
       <a href="/portfolio/" class="all-projects-link">View all projects →</a>
     </div>
   </section>
+
+  <!-- Studies & Experiments -->
+  {featuredStudies.length > 0 && (
+    <section class="section studies-home-section">
+      <div class="container">
+        <h2 class="section__heading">Studies &amp; Experiments</h2>
+        <p class="studies-home-section__intro">
+          Focused investigations into techniques, systems, and ideas.
+        </p>
+        <div class="project-grid">
+          {featuredStudies.map((s) => (
+            <StudyCard
+              title={s.data.title}
+              slug={s.id}
+              summary={s.data.summary}
+              studyType={s.data.studyType}
+              focusAreas={s.data.focusAreas}
+              tools={s.data.tools}
+              thumbnail={s.data.thumbnail}
+              thumbnailAlt={s.data.thumbnailAlt}
+              variant="standard"
+            />
+          ))}
+        </div>
+        <a href="/studies/" class="all-projects-link">View all studies →</a>
+      </div>
+    </section>
+  )}
 
   <!-- About blurb -->
   <section class="about-blurb">

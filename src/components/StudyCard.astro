@@ -1,0 +1,75 @@
+---
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+type StudyType = 'technical-study' | 'recreation' | 'experiment' | 'prototype';
+
+const TYPE_LABELS: Record<StudyType, string> = {
+  'technical-study': 'Technical Study',
+  'recreation':      'Recreation',
+  'experiment':      'Experiment',
+  'prototype':       'Prototype',
+};
+
+interface Props {
+  title: string;
+  slug: string;
+  summary: string;
+  studyType: StudyType;
+  focusAreas?: string[];
+  tools?: string[];
+  thumbnail?: string;
+  thumbnailAlt?: string;
+  variant?: 'standard' | 'compact';
+}
+
+const {
+  title,
+  slug,
+  summary,
+  studyType,
+  focusAreas = [],
+  tools = [],
+  thumbnail,
+  thumbnailAlt,
+  variant = 'standard',
+} = Astro.props;
+
+const href = `/studies/${slug}/`;
+const typeLabel = TYPE_LABELS[studyType] ?? studyType;
+const metaLine = focusAreas.length
+  ? `${typeLabel} — ${focusAreas.join(', ')}`
+  : typeLabel;
+---
+
+<article class:list={['project-card', `project-card--${variant}`]}>
+  <a href={href} class="project-card__media-link" tabindex="-1" aria-hidden="true">
+    {thumbnail ? (
+      <img src={thumbnail} alt={thumbnailAlt ?? title} class="project-card__img" loading="lazy" />
+    ) : (
+      <MediaPlaceholder
+        label={`[Add thumbnail for ${title}]`}
+        aspectRatio="4 / 3"
+      />
+    )}
+  </a>
+
+  <div class="project-card__body">
+    <div class="project-card__meta">
+      <span class="project-card__role study-card__type">{metaLine}</span>
+    </div>
+
+    <h3 class="project-card__title">
+      <a href={href}>{title}</a>
+    </h3>
+
+    <p class="project-card__summary">{summary}</p>
+
+    {tools.length > 0 && (
+      <ul class="tech-tags" role="list">
+        {tools.slice(0, 4).map(t => <li class="tech-tag">{t}</li>)}
+      </ul>
+    )}
+
+    <a href={href} class="project-card__cta">View study →</a>
+  </div>
+</article>
