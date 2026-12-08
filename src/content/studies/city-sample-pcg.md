@@ -19,6 +19,7 @@ focusAreas:
 
 tools:
   - Unreal Engine
+  - PCG Framework
   # Add engine version and any other tools when known, e.g. "Unreal Engine 5.4"
 
 dates: "[Add period, e.g. Early 2025 or Month Year]"

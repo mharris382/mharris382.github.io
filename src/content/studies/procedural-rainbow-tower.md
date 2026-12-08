@@ -1,6 +1,6 @@
 ---
 title: "Procedural Rainbow Tower Experiment"
-summary: "A PCG experiment for a planned dream city in ONEiRA, exploring spline-driven tower shapes, spiral window placement, and pulsing rainbow edges inspired by City Sample architecture and gaming LEDs."
+summary: "A PCG experiment exploring spline-driven tower shapes, spiral window placement, and pulsing rainbow edges inspired by City Sample architecture and gaming LEDs."
 studyType: "experiment"
 focusAreas:
   - PCG
@@ -20,9 +20,7 @@ references:
     attribution: "Source of the window assets and inspiration for the spiral tower form."
 links:
   artstation: 'https://www.artstation.com/artwork/ZlQn0w'
-  source: null
-  demo: null
-featured: false
+featured: true
 order: 11
 draft: false
 ---
@@ -63,13 +61,6 @@ The towers use window assets from Epic Games' City Sample. My work explored the 
   </a>
 
 </div>
-
-<!-->
-![A twisting tower with brightly lit windows and glowing spiral edges.](/media/procedural-rainbow-tower/spiral-tower.png)
-*The spiral tower combines repeated window assets with illuminated edges that emphasize its twisting silhouette.*
--->
-![Tall and short tower variations with different silhouettes and rainbow edge lighting.](/media/procedural-rainbow-tower/tall-and-spiral-buildings.gif)
-*Additional variations show contrasting tower proportions and twists using the same visual language.*
 
 ## Approach
 
