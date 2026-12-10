@@ -33,7 +33,7 @@ I created this small experimental PCG generator for a planned dream city level i
 
 The towers use window assets from Epic Games' City Sample. My work explored the tower generator and rainbow-edge material shown in the breakdowns below. The study combines spline-based shape control, procedural window placement, and material logic for offsetting the pulse timing at each corner.
 
-
+<!--
 <style>
 .image-grid {
   display: grid;
@@ -49,17 +49,14 @@ The towers use window assets from Epic Games' City Sample. My work explored the 
   display: block;
 }
 </style>
-
+-->
 <div class="image-grid">
-
-  <a href="/media/image-1.png">
+  <a>
     <img src="/media/procedural-rainbow-tower/spiral-tower.png" alt="Description of image 1">
   </a>
-
-  <a href="/media/image-2.png">
+  <a>
     <img src="/media/procedural-rainbow-tower/tall-and-spiral-buildings.gif" alt="Description of image 2">
   </a>
-
 </div>
 
 ## Approach

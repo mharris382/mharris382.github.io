@@ -29,7 +29,7 @@ Built with [Astro](https://astro.build/) (static output), TypeScript, plain CSS,
 
 **Site identity** — edit [`src/config.ts`](src/config.ts):
 
-- `SITE.name` — your full name
+- `SITE.name` — Max Harris
 - `SITE.specialization` — one-line tagline, appears in the header and hero
 - `SITE.title` — browser tab title for the homepage
 - `SITE.description` — default meta description
